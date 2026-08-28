@@ -198,6 +198,14 @@ O arquivo `hosts` do Windows pode ser usado para bloquear o acesso a sites espec
 *   **Problemas de Codificação:** Se caracteres estranhos aparecerem, revise a configuração de UTF-8 no PowerShell ou no editor de texto utilizado.
 *   **Scripts PowerShell Bloqueados:** Lembre-se de ajustar a política de execução do PowerShell se encontrar erros ao tentar rodar scripts.
 
+## Bloqueio de firewall para game:
+`
+Get-ChildItem -Path "C:\Caminho\Da\Pasta" -Filter *.exe -Recurse | ForEach-Object {
+    New-NetFirewallRule -DisplayName "Bloqueado: $($_.Name)" -Direction Outbound -Program $_.FullName -Action Block
+    New-NetFirewallRule -DisplayName "Bloqueado: $($_.Name)" -Direction Inbound -Program $_.FullName -Action Block
+}
+`
+
 ---
 
 **Para WSL2 (Windows Subsistema Linux):** Veja a nota específica em `bash-arnaldo/WSL2_wind...` para mais detalhes sobre a configuração e uso do WSL2.
