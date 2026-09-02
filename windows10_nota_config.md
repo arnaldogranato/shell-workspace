@@ -199,11 +199,48 @@ O arquivo `hosts` do Windows pode ser usado para bloquear o acesso a sites espec
 *   **Scripts PowerShell Bloqueados:** Lembre-se de ajustar a política de execução do PowerShell se encontrar erros ao tentar rodar scripts.
 
 ## Bloqueio de firewall para game:
+
 `
 Get-ChildItem -Path "C:\Caminho\Da\Pasta" -Filter *.exe -Recurse | ForEach-Object {
     New-NetFirewallRule -DisplayName "Bloqueado: $($_.Name)" -Direction Outbound -Program $_.FullName -Action Block
     New-NetFirewallRule -DisplayName "Bloqueado: $($_.Name)" -Direction Inbound -Program $_.FullName -Action Block
 }
+`
+
+## Criando pasta via powershell, **New-Item**: Cria arquivos ou diretórios.
+
+´
+New-Item -ItemType Directory -Path "$HOME\Scripts" -Force
+´
+
+## Criando arquivo, **Set-Content**: Escreve textos diretamente  arquivos. `@' ... '@`: Chamado de Here-String, passa blocos de texto com várias linhas sem escapá as aspas.
+
+`
+@'
+Set-Location "C:\Users\arnal\Desktop\arnaldo-workspace\python-workspace"
+& "C:\Users\arnal\Desktop\arnaldo-workspace\v-w\Scripts\Activate.ps1"
+'@ | Set-Content -Path "$HOME\Scripts\v-w.ps1" -Encoding UTF8
+
+`
+
+## Adicionando ao PATH
+
+`
+$pastaScripts = "$HOME\Scripts"
+$pathAtual = [Environment]::GetEnvironmentVariable("Path", "User")
+
+if ($pathAtual -notlike "*$pastaScripts*") {
+    [Environment]::SetEnvironmentVariable("Path", "$pathAtual;$pastaScripts", "User")
+    Write-Host "Pasta adicionada ao PATH com sucesso!" -ForegroundColor Green
+} else {
+    Write-Host "A pasta já está no PATH!" -ForegroundColor Yellow
+}
+`
+
+## fazendo um source do novo path:
+
+`
+$env:Path = [Environment]::GetEnvironmentVariable("Path", "User") + ";" + [Environment]::GetEnvironmentVariable("Path", "Machine")
 `
 
 ---
