@@ -237,10 +237,52 @@ if ($pathAtual -notlike "*$pastaScripts*") {
 }
 `
 
+
 ## fazendo um source do novo path:
 
 `
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "User") + ";" + [Environment]::GetEnvironmentVariable("Path", "Machine")
+`
+
+
+
+# P E R O L A S  D  A   C O M U N I D A D E
+
+
+## https://github.com/ChrisTitusTech/winutil
+O que o WinUtil faz: É uma ferramenta gráfica (GUI) bem popular que permite:
+Instalar programas em massa (via Winget)
+Aplicar tweaks (desativar telemetria, melhorar performance, privacidade, remover bloatware, etc.)
+Configurar o sistema (recursos do Windows, painéis clássicos)
+Gerenciar Windows Update (só atualizações de segurança, desativar updates de recurso, etc.)
+MicroWin → criar uma ISO do Windows mais leve/minimalista
+
+`PowerShell(ADM)
+irm christitus.com/win | iex
+`
+
+
+## Win11Debloat (Raphire)
+O que faz: Debloater focado e interativo. Remove apps pré-instalados, desativa telemetria, Copilot, widgets, anúncios no menu Iniciar, etc. Mais leve e direto que o WinUtil, com opções claras de escolha.
+
+`PowerShell(ADM)
+& ([scriptblock]::Create((irm "https://debloat.raphi.re/")))
+`
+
+
+## Microsoft Activation Scripts (MAS), ativa o windows
+O que faz: Ativa Windows e Office de forma permanente (métodos HWID, Ohook, KMS38 etc.). É o ativador mais popular e confiável da comunidade.
+
+`PowerShell(ADM)
+irm https://get.activated.win | iex
+`
+
+
+## Sophia Script for Windows (nuca usei)
+O que faz: Um dos scripts de customização mais completos e granulares que existem. Permite desativar telemetria, remover bloat, ajustar privacidade, performance, menu de contexto, instalar apps e muito mais. Você configura exatamente o que quer antes de rodar.
+
+`
+iwr script.sophia.team -useb | iex
 `
 
 ---
