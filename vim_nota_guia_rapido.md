@@ -246,6 +246,19 @@ Além do comando *~*, você pode usar:
 *   `:%s/\r//g`: Remove retornos de carro (`\r`) típicos de arquivos criados no Windows.
 *   `:%s/<./\u&/g`: Converte a primeira letra de cada palavra para maiúscula.
 
+#### No Vim, este comando adiciona um 0 antes de um único caractere que vem depois de ; no final da linha.Comando:
+
+* `:%s/;\(.\)$/;0\1/g`: Exemplo:
+
+;a → ;0a
+;d → ;0d
+;bc → ;bc (não muda)  
+
+$ = final da linha
+\(.\) = pega 1 caractere e guarda
+\1 = coloca de volta o caractere guardado
+
+
 ### 5. Explorando o Sistema e Gerenciamento de Arquivos
 *   `:Sex`: Divide a janela horizontalmente e abre o explorador de arquivos integrado.
 *   `:browse e`: Abre o gerenciador de arquivos na janela atual.

@@ -126,6 +126,49 @@ function v-w {
 }
 `
 
+### 6.2.1 Exemplo com neovim:
+
+Verifica se a pasta e o arquivo existem, cria tudo o que for necessário e só depois abre o Bloco de Notas:
+
+`PowerShell
+if (!(Test-Path $PROFILE)) { New-Item -Type File -Path $PROFILE -Force }; notepad $PROFILE
+`
+
+
+Quando o Bloco de Notas abrir com o arquivo em branco, cole o seguinte conteúdo completo para manter sua venv, o ajuste do PATH do Neovim e os atalhos do Vim funcionando perfeitamente:
+
+`text in file
+
+# Garante que o Neovim seja encontrado pelo terminal (com ou sem venv)
+$env:Path += ";C:\Program Files\Neovim\bin;$env:LOCALAPPDATA\Programs\Neovim\bin"
+
+# Aliases para abrir o Neovim rapidamente
+Set-Alias -Name v -Value nvim
+Set-Alias -Name vim -Value nvim
+
+# Função do seu atalho v-w
+function v-w {
+    Set-Location "C:\Users\arnal\Desktop\arnaldo-workspace\python-workspace"
+    & "C:\Users\arnal\Desktop\arnaldo-workspace\v-w\Scripts\Activate.ps1"
+}
+`
+
+    Salve o arquivo no Bloco de Notas (Ctrl + S) e feche-o.
+
+No PowerShell, recarregue o perfil executando:
+
+`PowerShell
+. $PROFILE
+`
+
+### 6.2.2 Como testar se funcionou:
+
+Rode o comando abaixo para verificar se o arquivo foi criado com sucesso no caminho correto (deve retornar True):
+
+`PowerShell
+Test-Path $PROFILE
+`
+
 ### 6.3. Solução de Problemas: Política de Execução do PowerShell
 
 O PowerShell pode bloquear a execução de scripts locais por padrão. Se isso ocorrer, você precisará ajustar a política de execução. **Execute estes comandos como Administrador.**
