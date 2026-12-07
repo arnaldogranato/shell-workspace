@@ -32,3 +32,6 @@ python3-pip
 
 
 # sudo apt-get install $(cat love_packages.txt)
+
+# P A G E S
+https://opencode.ai/
